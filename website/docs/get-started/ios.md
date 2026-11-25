@@ -1,6 +1,6 @@
 # Get started on iOS
 
-Version 0.11.2. `FaceTrustService` is the quickest integration: it runs the camera, makes the trust decision and saves the enrolment.
+Version 0.11.5. `FaceTrustService` is the quickest integration: it runs the camera, makes the trust decision and saves the enrolment.
 
 ## 1. Add the package
 
@@ -10,7 +10,7 @@ In Xcode choose **File ▸ Add Package Dependencies…** and enter the HTTPS add
 https://github.com/yeo-messaging/YEOFR-SPM
 ```
 
-Choose exact version `0.11.2`. Your deployment target must be iOS 17.0 or later.
+Choose exact version `0.11.5`. Your deployment target must be iOS 17.0 or later.
 
 Add the camera usage text to `Info.plist`, worded for your users:
 
@@ -59,5 +59,5 @@ Accept when `update.status == .trusted` **and** `update.matchedName` is the pers
 ## Keep going
 
 - The simulator builds and runs your app, but every frame reports no face.
-- [API reference for iOS 0.11.2](https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/)
+- [API reference for iOS 0.11.5](https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/)
 - [Go-live checklist](../guides/go-live.md)

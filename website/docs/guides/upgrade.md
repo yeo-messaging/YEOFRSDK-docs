@@ -7,11 +7,11 @@ Moving from an older version of the SDK to the current one needs a one-time re-e
 | Moving from | To | Re-enrol? |
 |---|---|---|
 | Android before 0.2.28 | Android 0.2.29 | **Yes, once** |
-| iOS before 0.11.0 | iOS 0.11.0 or 0.11.2 | **Yes, once** |
+| iOS before 0.11.0 | iOS 0.11.0, 0.11.2 or 0.11.5 | **Yes, once** |
 | React Native 0.4.x or earlier | React Native 0.5.2 | **Yes, once** |
 | Flutter 0.2.x or earlier | Flutter 0.5.1 | **Yes, once** |
 | Android 0.2.28 | Android 0.2.29 | No |
-| iOS 0.11.0 | iOS 0.11.2 | No |
+| iOS 0.11.0 or 0.11.2 | iOS 0.11.5 | No |
 | React Native 0.5.0 or 0.5.1 | React Native 0.5.2 | No |
 | Flutter 0.5.0 | Flutter 0.5.1 | No |
 

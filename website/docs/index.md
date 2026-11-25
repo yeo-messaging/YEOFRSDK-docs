@@ -98,4 +98,4 @@ guides:
 </div>
 
 !!! note "Which versions these pages describe"
-    Android 0.2.29, iOS 0.11.2, React Native 0.5.2, Flutter 0.5.1, Capacitor 0.5.0 and Cordova 0.5.0. See [Published versions](reference/versions.md).
+    Android 0.2.29, iOS 0.11.5, React Native 0.5.2, Flutter 0.5.1, Capacitor 0.5.0 and Cordova 0.5.0. See [Published versions](reference/versions.md).

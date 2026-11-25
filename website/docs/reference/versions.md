@@ -5,7 +5,7 @@ These docs always describe the current versions below. For earlier versions, see
 | Product | Version | Android SDK inside | iOS SDK inside | How you get it |
 |---|---|---|---|---|
 | Android SDK | **0.2.29** | | | `com.yeomessaging:yeofr-android`, from YEO's private Maven repository |
-| iOS SDK | **0.11.2** | | | Swift package, from [YEOFR-SPM](https://github.com/yeo-messaging/YEOFR-SPM) |
+| iOS SDK | **0.11.5** | | | Swift package, from [YEOFR-SPM](https://github.com/yeo-messaging/YEOFR-SPM) |
 | React Native | **0.5.2** | 0.2.29 | 0.11.0 | `@yeomessagingcom/react-native-yeofr` on npm |
 | Flutter | **0.5.1** | 0.2.29 | 0.11.0 | `yeofr_flutter`, from YEO's Git repository at tag `v0.5.1` |
 | Capacitor | **0.5.0** | 0.2.29 | 0.11.2 | `@yeomessagingcom/capacitor-yeofr` on npm |

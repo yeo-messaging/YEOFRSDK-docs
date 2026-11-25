@@ -55,7 +55,7 @@ In native Android and in Flutter your app calls `enroll`, so check liveness firs
     }
     ```
 
-    Call it again as the user turns slightly or moves to other light. You can also enrol from photos you hold with `enroll(name:images:)`. For a full walk through five head positions from your own camera loop, see `PoseWalkEnrollment` in the [API reference](https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/).
+    Call it again as the user turns slightly or moves to other light. You can also enrol from photos you hold with `enroll(name:images:)`. For a full walk through five head positions from your own camera loop, see `PoseWalkEnrollment` in the [API reference](https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/).
 
 === "React Native"
 
