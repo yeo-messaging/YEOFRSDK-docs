@@ -1647,7 +1647,7 @@
 </tbody>
 </table>
 <h2 id="how-recognition-decides">How recognition decides<a class="headerlink" href="#how-recognition-decides" title="Permanent link">&para;</a></h2>
-<p>Each face becomes a sample, and the SDK compares it with every sample stored for each enrolled person. The best similarity counts, and higher means more alike. A match needs a similarity of at least <strong>0.35</strong>, the default set by YEO from internal testing.</p>
+<p>Each face becomes a sample, and the SDK compares it with every sample stored for each enrolled person. The best similarity counts, and higher means more alike. A match needs a similarity of at least <strong>0.45</strong> on iOS and <strong>0.35</strong> on Android, the default set by YEO from internal testing.</p>
 <p>Your app uses the SDK's result, so it has no threshold to set. See <a href="../recognise/">Recognise a user</a>.</p>
 <h2 id="getting-better-over-time">Getting better over time<a class="headerlink" href="#getting-better-over-time" title="Permanent link">&para;</a></h2>
 <p>Each person can hold up to 25 enrolment samples and up to 25 recent samples. Enrolment samples never change. Recent samples can be refreshed by successful recognitions, at most one per second, and the oldest is replaced first. Recognition can then follow gradual changes in lighting or appearance while staying anchored to the enrolment.</p>

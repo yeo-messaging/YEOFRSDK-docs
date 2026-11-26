@@ -1561,7 +1561,7 @@
 
 
 <h1 id="get-started-with-react-native">Get started with React Native<a class="headerlink" href="#get-started-with-react-native" title="Permanent link">&para;</a></h1>
-<p>Version 0.5.2, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.0. The <code>&lt;YeofrCamera&gt;</code> view runs the camera and sends your JavaScript one result per analysed frame.</p>
+<p>Version 0.5.3, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.5. The <code>&lt;YeofrCamera&gt;</code> view runs the camera and sends your JavaScript one result per analysed frame.</p>
 <h2 id="1-install">1. Install<a class="headerlink" href="#1-install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>i<span class="w"> </span>@yeomessagingcom/react-native-yeofr
 npx<span class="w"> </span>yeofr-setup
@@ -1574,10 +1574,7 @@ npx<span class="w"> </span>yeofr-setup<span class="w"> </span>doctor
 <li><strong>Android camera permission.</strong> The package declares no permissions. Add <code>android.permission.CAMERA</code> to your manifest and request it at runtime before you show the camera.</li>
 <li><strong>iOS deployment target.</strong> Set <code>platform :ios</code> to <code>'17.0'</code> in your <code>Podfile</code>, and add <code>NSCameraUsageDescription</code> to <code>Info.plist</code>.</li>
 </ul>
-<div class="admonition note">
-<p class="admonition-title">Camera view on iOS</p>
-<p>The iOS camera view needs React Native's old architecture, so set <code>RCT_NEW_ARCH_ENABLED=0</code> if you use it. The other calls work with the New Architecture on, and so does the Android camera view.</p>
-</div>
+<p>The camera view works with React Native's New Architecture on, on iOS and Android. The old architecture also works on React Native versions that offer it.</p>
 <p>The <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/">React Native guide</a> covers manual setup, Xcode 26 and every option.</p>
 <h2 id="2-activate">2. Activate<a class="headerlink" href="#2-activate" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="nx">activate</span><span class="p">,</span><span class="w"> </span><span class="nx">loadTrackerFromDisk</span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@yeomessagingcom/react-native-yeofr'</span><span class="p">;</span>
