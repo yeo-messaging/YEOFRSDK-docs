@@ -47,7 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <div id="wrap"><nav id="toc"><p class="t">On this page</p><div id="toclinks"></div></nav>
 <main id="doc">
 <h1 id="yeofr-for-cordova">YEOFR for Cordova</h1>
-<p><em>This guide is for plugin 0.5.0 (iOS engine 0.11.2, Android engine 0.2.29).</em></p>
+<p><em>This guide is for plugin 0.5.1 (iOS engine 0.11.5, Android engine 0.2.29). Older versions: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/cordova/0.5.0/">0.5.0</a>.</em></p>
 <p>On-device face recognition with liveness for Cordova apps on iOS and Android,
 with the same TypeScript API as the Capacitor plugin.</p>
 <p>This guide takes an Ionic Angular app on Cordova from install to a working face
@@ -56,7 +56,7 @@ Angular transport, what each status means, enrolment, licensing and
 troubleshooting. The plugin itself has no Angular dependency; the Angular code
 here is one way to use it.</p>
 <blockquote>
-<p><strong>iOS and Android.</strong> Plugin 0.5.0 supports both. iOS needs iOS 17.0 or later
+<p><strong>iOS and Android.</strong> Plugin 0.5.1 supports both. iOS needs iOS 17.0 or later
 on an iPhone, and the app's <code>deployment-target</code> must say so; see <a href="#ios">iOS</a>.</p>
 </blockquote>
 <blockquote>
@@ -94,7 +94,7 @@ fault.</p>
 <tbody>
 <tr>
 <td>Cordova plugin</td>
-<td><code>@yeomessagingcom/cordova-plugin-yeofr</code> <strong>0.5.0</strong></td>
+<td><code>@yeomessagingcom/cordova-plugin-yeofr</code> <strong>0.5.1</strong></td>
 <td>npm, through <code>cordova plugin add</code></td>
 </tr>
 <tr>
@@ -104,13 +104,13 @@ fault.</p>
 </tr>
 <tr>
 <td>iOS engine</td>
-<td>YEOFR <strong>0.11.2</strong></td>
-<td>GitHub, from the public YEOFR-SPM package; see <a href="#ios">iOS</a>; native reference: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/</a></td>
+<td>YEOFR <strong>0.11.5</strong></td>
+<td>GitHub, from the public YEOFR-SPM package; see <a href="#ios">iOS</a>; native reference: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/</a></td>
 </tr>
 </tbody>
 </table>
 <p>The plugin pins both engine versions. <code>getVersion()</code> returns the <strong>engine</strong>
-version (<code>0.2.29</code> on Android, <code>0.11.2</code> on iOS), not the plugin version.</p>
+version (<code>0.2.29</code> on Android, <code>0.11.5</code> on iOS), not the plugin version.</p>
 <p>How it works:</p>
 <ul>
 <li>The native layer owns the camera. It draws the preview in a native view
@@ -167,7 +167,7 @@ shared and only the transport differs.</p>
 <p>If your project has a <code>config.xml</code> and a <code>platforms/</code> folder at its root, it is
 a Cordova app and this is your guide. If it has <code>capacitor.config.ts</code> or
 <code>capacitor.config.json</code>, follow the
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/">Capacitor guide</a>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/">Capacitor guide</a>
 instead.</p>
 <h2 id="requirements">Requirements</h2>
 <table>
@@ -320,7 +320,7 @@ needs it anyway, and the plugin's AARs are Java 17 class files, which an older
 JDK cannot read.</p>
 <h3 id="ios">iOS</h3>
 <p>On iOS the plugin brings its Swift sources, the core and the Cordova adapter,
-and the engine, YEOFR 0.11.2. How the engine arrives depends on the cordova-ios
+and the engine, YEOFR 0.11.5. How the engine arrives depends on the cordova-ios
 version. CocoaPods is not used with either: the plugin has no <code>&lt;podspec&gt;</code>, and
 none is planned, because the CocoaPods trunk becomes read-only on 2 December 2026.</p>
 <p>Both versions need the deployment target in <code>config.xml</code>. The plugin and the
@@ -342,7 +342,7 @@ it into <code>platforms/ios/packages/</code> and registers it in
 <code>platforms/ios/packages/cordova-ios-plugins/Package.swift</code>. Swift Package
 Manager then resolves the engine from the public
 <a href="https://github.com/yeo-messaging/YEOFR-SPM">YEOFR-SPM</a> package on GitHub at
-exactly 0.11.2. No login is needed, and the plugin downloads nothing itself.</p>
+exactly 0.11.5. No login is needed, and the plugin downloads nothing itself.</p>
 <p>Nothing else is needed beyond the <code>deployment-target</code> above and, if you want
 your own wording, the <a href="#the-camera-usage-string">camera usage string</a>. Build
 with <code>cordova build ios --device</code>, or <code>cordova build ios --emulator</code> on an
@@ -352,7 +352,7 @@ Apple Silicon Mac.</p>
 current Xcode that the plugin cannot set for you (below). cordova-ios 7 has no
 Swift package support, so the plugin uses its classic entries. During <code>cordova plugin add</code>, the plugin's install hook:</p>
 <ol>
-<li>reads the engine version the plugin pins, 0.11.2;</li>
+<li>reads the engine version the plugin pins, 0.11.5;</li>
 <li>downloads <code>YEOFR.xcframework.zip</code> (138 MB) from the YEOFR-SPM release on
 GitHub into <code>~/.cache/yeofr-cordova/</code>, unless a copy with the right checksum
 is already there;</li>
@@ -366,7 +366,7 @@ source files to the app target. The sources compile in Swift 5 mode.</p>
 reads the checksum from <code>raw.githubusercontent.com</code> on every add, and downloads
 the archive from GitHub's release storage when it is not cached. Later adds
 reuse the cached archive. The hook logs what it did, for example
-<code>fetch-ios-engine: YEOFR 0.11.2 downloaded to …</code> or <code>… cached at …</code>.</p>
+<code>fetch-ios-engine: YEOFR 0.11.5 downloaded to …</code> or <code>… cached at …</code>.</p>
 <p>On Xcode 27 the cordova-ios 7 template itself needs two more settings:</p>
 <ul>
 <li>
@@ -410,7 +410,7 @@ your app keeps its theme. Add this to your global styles (<code>src/global.scss<
 </code></pre>
 <p>The face page adds the <code>yeofr-camera</code> class to <code>&lt;body&gt;</code> when it enters and
 removes it when it leaves, exactly as in the Capacitor guide's
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#5-the-page">page</a>.
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#5-the-page">page</a>.
 Give your overlays a translucent background, not a solid one. On <code>stop()</code> the
 plugin puts the WebView's own background back: on Android the <code>BackgroundColor</code>
 preference from <code>config.xml</code>, or white when none is set; on iOS the web view's
@@ -433,7 +433,7 @@ is out of long-term support; on a newer Angular the code is the same.</p>
 <p>The files go in <code>src/app/face/</code>.</p>
 <h3 id="1-the-transport-interface">1. The transport interface</h3>
 <p><code>face-transport.ts</code> is the file from the Capacitor guide's
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#1-the-transport">transport section</a>,
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#1-the-transport">transport section</a>,
 with the types imported from this package:</p>
 <pre><code class="language-ts">import type {
   ActivateOptions,
@@ -515,7 +515,7 @@ and then forwards every call. A <code>deviceready</code> listener added after th
 fired still runs straight away, so the order does not matter.</p>
 <h3 id="3-credentials-and-providers">3. Credentials and providers</h3>
 <p>Follow the Capacitor guide's
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#3-credentials-and-providers">credentials and providers section</a>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#3-credentials-and-providers">credentials and providers section</a>
 for <code>environment.ts</code>, <code>app.config.ts</code> and <code>app.routes.ts</code>, with two changes in
 <code>app.config.ts</code>: import <code>IonicRouteStrategy</code> and <code>provideIonicAngular</code> from
 <code>@ionic/angular/standalone</code>, and provide the Cordova transport:</p>
@@ -526,9 +526,9 @@ The pilot code is the credential on both platforms; leave <code>yeoLicence</code
 unless you use the optional iOS licence file.</p>
 <h3 id="4-the-service-and-the-page">4. The service and the page</h3>
 <p>Copy <code>face.service.ts</code> from the Capacitor guide's
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#4-the-service">service section</a>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#4-the-service">service section</a>
 and <code>face.page.ts</code>, <code>face.page.html</code> and <code>face.page.scss</code> from its
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#5-the-page">page section</a>,
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#5-the-page">page section</a>,
 read the notes there, and make these changes for Angular 18 and Cordova:</p>
 <ul>
 <li>In <code>face.service.ts</code>, import the types from
@@ -658,9 +658,9 @@ only</strong>; the other fields explain it.</p>
 </table>
 <p>Do not build your own rule from the other fields. <code>trusted</code> is the rule. The
 Capacitor guide describes
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#what-the-statuses-mean">the other fields</a>,
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#when-a-call-fails">the rejection codes</a>
-and <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#error-events">the error events</a>;
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#what-the-statuses-mean">the other fields</a>,
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#when-a-call-fails">the rejection codes</a>
+and <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#error-events">the error events</a>;
 they are the same here, platform notes included. On iOS <code>confidence</code> is always
 <code>null</code>, <code>depthIsThreeD</code> carries the TrueDepth result on iPhones that have the
 sensor, and <code>badFraming</code> can come with <code>framing: 'valid'</code>, so show a general
@@ -790,7 +790,7 @@ builds, run acceptance on a shielded build of the same commit on real phones,
 expect screenshots of the face page to come out black, and when something works
 unshielded but fails shielded, send the error codes from both builds to your
 shielding vendor and to YEO. The Capacitor guide's
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/#app-shielding-and-hardening-products">shielding section</a>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.1/#app-shielding-and-hardening-products">shielding section</a>
 has the full checklist.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
@@ -847,11 +847,11 @@ has the full checklist.</p>
 </tr>
 <tr>
 <td>cordova-ios 7: <code>cordova plugin add</code> fails with <code>fetch-ios-engine: https://…: HTTP …</code>, or a network, TLS or timeout error</td>
-<td>The hook could not reach GitHub: no network, or a proxy or firewall blocks it. Allow <code>raw.githubusercontent.com</code>, <code>github.com</code> and GitHub's release download hosts, then remove the plugin and add it again. If only the large download is blocked, save <code>YEOFR.xcframework.zip</code> from the YEOFR-SPM 0.11.2 release as <code>~/.cache/yeofr-cordova/YEOFR-0.11.2.xcframework.zip</code>; the hook uses a cached archive whose checksum matches, but it still reads the checksum from <code>raw.githubusercontent.com</code>.</td>
+<td>The hook could not reach GitHub: no network, or a proxy or firewall blocks it. Allow <code>raw.githubusercontent.com</code>, <code>github.com</code> and GitHub's release download hosts, then remove the plugin and add it again. If only the large download is blocked, save <code>YEOFR.xcframework.zip</code> from the YEOFR-SPM 0.11.5 release as <code>~/.cache/yeofr-cordova/YEOFR-0.11.5.xcframework.zip</code>; the hook uses a cached archive whose checksum matches, but it still reads the checksum from <code>raw.githubusercontent.com</code>.</td>
 </tr>
 <tr>
 <td>cordova-ios 7: <code>fetch-ios-engine: …: sha256 …, expected …</code></td>
-<td>The download arrived incomplete or altered, often by a proxy that rewrites downloads. Delete <code>~/.cache/yeofr-cordova/YEOFR-0.11.2.xcframework.zip</code> if it is there, then remove the plugin and add it again. If it keeps failing, download from a network without the proxy.</td>
+<td>The download arrived incomplete or altered, often by a proxy that rewrites downloads. Delete <code>~/.cache/yeofr-cordova/YEOFR-0.11.5.xcframework.zip</code> if it is there, then remove the plugin and add it again. If it keeps failing, download from a network without the proxy.</td>
 </tr>
 <tr>
 <td>cordova-ios 7: <code>fetch-ios-engine: needs macOS (ditto)</code>, or <code>spawnSync ditto ENOENT</code></td>
@@ -926,6 +926,16 @@ shielded.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>0.5.1</td>
+<td>0.2.29</td>
+<td>0.11.5</td>
+<td>14 (recommended); 13 with <code>GradleVersion</code> 8.13</td>
+<td>7 and 8 (8 recommended)</td>
+<td>Hosts as 0.5.0; the plugin's iOS package built for device against iOS engine 0.11.5</td>
+<td></td>
+<td></td>
+</tr>
 <tr>
 <td>0.5.0</td>
 <td>0.2.29</td>

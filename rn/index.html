@@ -47,7 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <div id="wrap"><nav id="toc"><p class="t">On this page</p><div id="toclinks"></div></nav>
 <main id="doc">
 <h1 id="yeofr-for-react-native">YEOFR for React Native</h1>
-<p><em>This guide is for bridge 0.5.2 (iOS engine 0.11.0, Android engine 0.2.29). Older versions: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/0.5.0/">0.5.0</a>, <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/0.4.4/">0.4.4</a>.</em></p>
+<p><em>This guide is for bridge 0.5.3 (iOS engine 0.11.5, Android engine 0.2.29). Older versions: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/0.5.2/">0.5.2</a>, <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/0.5.0/">0.5.0</a>, <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/rn/0.4.4/">0.4.4</a>.</em></p>
 <p>On-device face recognition with anti-spoof liveness, for iOS and Android, from
 one JavaScript API.</p>
 <p>This is the complete integration reference: install, licensing, the full API,
@@ -55,7 +55,7 @@ the platform differences that matter when you design your screens, and how to
 run the sample app. For the meaning of the native trust concepts underneath —
 <code>PADVerdict</code>, <code>SpoofReason</code>, <code>FaceFramingStatus</code>, liveness fusion — see the
 native reference at
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.0/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/documentation/yeofr/</a>.</p>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/documentation/yeofr/</a>.</p>
 <blockquote>
 <p><strong>Recognition needs a real device.</strong> The package builds and runs in the iOS
 simulator, so your app still compiles and your tests still run, but <code>activate</code>
@@ -67,6 +67,7 @@ there rejects with <code>E_UNAVAILABLE_SIMULATOR</code>. That is expected, not a
 <li><a href="#quick-start--from-an-empty-folder">Quick start — from an empty folder</a></li>
 <li><a href="#quick-start--the-example-app">Quick start — the example app</a></li>
 <li><a href="#install">Install</a></li>
+<li><a href="#upgrading-to-053-ios-engine-0115">Upgrading to 0.5.3 (iOS engine 0.11.5)</a></li>
 <li><a href="#upgrading-to-052-android-engine-0229">Upgrading to 0.5.2 (Android engine 0.2.29)</a></li>
 <li><a href="#upgrading-to-050-android-engine-0228">Upgrading to 0.5.0 (Android engine 0.2.28)</a></li>
 <li><a href="#upgrading-from-03x">Upgrading from 0.3.x</a></li>
@@ -95,7 +96,7 @@ there rejects with <code>E_UNAVAILABLE_SIMULATOR</code>. That is expected, not a
 </tr>
 <tr>
 <td>iOS engine</td>
-<td>YEOFR <strong>0.11.0</strong></td>
+<td>YEOFR <strong>0.11.5</strong></td>
 <td>Swift Package — <a href="https://github.com/yeo-messaging/YEOFR-SPM">YEOFR-SPM</a>, added to <strong>your app target</strong></td>
 </tr>
 <tr>
@@ -111,8 +112,8 @@ installed.</p>
 Apple-silicon Mac (the xcframework has no Intel simulator slice), Android
 minSdk 24.</p>
 <blockquote>
-<p><strong>Start new integrations on 0.5.2.</strong> The 0.5.x line is the first with the
-<code>isLive</code> rule, the framing hint and the 0.11.0 / 0.2.x engines, and 0.5.2
+<p><strong>Start new integrations on 0.5.3.</strong> The 0.5.x line is the first with the
+<code>isLive</code> rule, the framing hint and the 0.11.x / 0.2.x engines, and 0.5.2
 pins the Android engine whose native libraries meet Google Play&#39;s 16 KB
 page size requirement. Earlier releases are deprecated: 0.4.x runs the previous engines and liveness
 semantics, and anything before 0.4.1 predates the frame API, the setup
@@ -127,7 +128,7 @@ and its liveness bar and gallery format differ from the 0.1.x line, so let the
 bridge resolve its own engine version rather than forcing one, and see
 <a href="#upgrading-to-050-android-engine-0228">Upgrading to 0.5.0</a> before moving an
 app that has enrolments on disk.</p>
-<p><code>getVersion()</code> returns the <strong>engine</strong> version — <code>0.11.0</code> on iOS, <code>0.2.29</code> on
+<p><code>getVersion()</code> returns the <strong>engine</strong> version — <code>0.11.5</code> on iOS, <code>0.2.29</code> on
 Android — not the bridge version. That is intentional: it is the number that
 determines recognition behaviour.</p>
 <h2 id="quick-start--from-an-empty-folder">Quick start — from an empty folder</h2>
@@ -171,7 +172,7 @@ npm run android                # 2: Android
 </code></pre>
 <p>With several iPhones attached <code>--device</code> grabs the first — pin yours with
 <code>npm run ios -- --udid &lt;UDID&gt;</code> (<code>xcrun xctrace list devices</code>). Expected on
-screen: engine <code>0.11.0</code> (iOS) / <code>0.2.29</code> (Android), activated. After that,
+screen: engine <code>0.11.5</code> (iOS) / <code>0.2.29</code> (Android), activated. After that,
 saving a JS file reloads the app via Metro; rebuild only when something native
 changes.</p>
 <h2 id="quick-start--the-example-app">Quick start — the example app</h2>
@@ -193,7 +194,7 @@ only if you are not on it.</p>
 npm run ios -- --device             # terminal 2 — iPhone
 npm run android                     # terminal 2 — Android
 </code></pre>
-<p>Expected: the Hub shows <strong>YEOFR Pilot · Activated</strong>, footer <code>YEOFR SDK 0.11.0</code>
+<p>Expected: the Hub shows <strong>YEOFR Pilot · Activated</strong>, footer <code>YEOFR SDK 0.11.5</code>
 / <code>0.2.29</code>. Type a name → <strong>Enrol Face</strong> (grant the camera permission; hold
 the phone up normally — flat on a desk it films the ceiling and reads as badly
 framed or spoof) → <strong>Live Recognition</strong> shows the green trusted badge. Details,
@@ -256,7 +257,7 @@ CocoaPods, so any project that can run <code>pod install</code> already has it.<
 the <code>.xcodeproj</code>.</li>
 <li><strong>File ▸ Add Package Dependencies…</strong>, enter
 <code>https://github.com/yeo-messaging/YEOFR-SPM.git</code>, dependency rule <strong>Exact
-Version</strong> <code>0.11.0</code>.</li>
+Version</strong> <code>0.11.5</code>.</li>
 <li>When Xcode asks where to add the <code>YEOFR</code> library, choose your <strong>app</strong>
 target — not a Pods target. The bridge is a CocoaPods target and Pods cannot
 declare a Swift Package dependency, so your app target links and embeds the
@@ -379,6 +380,23 @@ repeats. Commit <code>ios/&lt;App&gt;.xcodeproj/project.pbxproj</code>,
 CI — just builds.</p>
 <p><strong>Expo:</strong> the managed workflow has no <code>ios/</code> directory to open, so run
 <code>expo prebuild</code> (or use a bare project) first. There is no config plugin yet.</p>
+<h2 id="upgrading-to-053-ios-engine-0115">Upgrading to 0.5.3 (iOS engine 0.11.5)</h2>
+<p>There is nothing to change in JavaScript: update the package and rebuild.</p>
+<ul>
+<li><strong>iOS engine 0.11.5</strong> fixes a crash after about a minute of continuous camera
+frames on some iPhones, caused by image memory growing with every frame. It
+covers the camera view and <code>detectFaces</code>.</li>
+<li><strong>The iOS face match bar is 0.45 (was 0.35)</strong> and the engine&#39;s liveness
+models are updated.</li>
+<li><strong>Move the YEOFR Swift Package</strong> in your app target to exact version
+<code>0.11.5</code>: run <code>npx yeofr-setup ios</code>, or change the version in Xcode
+(<em>Package Dependencies</em>), then rebuild.</li>
+<li><strong>The iOS camera view runs with the New Architecture on.</strong> If you set
+<code>RCT_NEW_ARCH_ENABLED=0</code> only for the camera screen, you can remove it and
+run <code>pod install</code> again. The old architecture still works on React Native
+versions that offer it (below 0.82).</li>
+<li>Android is unchanged (<code>yeofr-android</code> 0.2.29).</li>
+</ul>
 <h2 id="upgrading-to-052-android-engine-0229">Upgrading to 0.5.2 (Android engine 0.2.29)</h2>
 <p>From 0.5.0 or 0.5.1 there is nothing to change in JavaScript: update the
 package and rebuild.</p>
@@ -492,7 +510,7 @@ await activate({license: LICENSE});              // or a signed licence token (i
 <code>activate()</code> on both platforms, so it proves the native module actually linked.</p>
 <pre><code class="language-ts">import {activate, getVersion, isOK, clearTracker} from &#39;@yeomessagingcom/react-native-yeofr&#39;;
 
-console.log(await getVersion());                       // &quot;0.11.0&quot; iOS / &quot;0.2.29&quot; Android
+console.log(await getVersion());                       // &quot;0.11.5&quot; iOS / &quot;0.2.29&quot; Android
 await activate({pilotUnlockCode: &#39;XXXX-XXXX-XXXX-XXXX&#39;});
 console.log(isOK(await clearTracker()));
 </code></pre>
@@ -819,7 +837,7 @@ every camera difference below.</p>
 <thead>
 <tr>
 <th></th>
-<th>iOS engine 0.11.0</th>
+<th>iOS engine 0.11.5</th>
 <th>Android engine 0.2.29</th>
 </tr>
 </thead>
@@ -900,7 +918,7 @@ collects 20 frames that pass framing and liveness and enrols from the first.</p>
 those prompts, reported step by step over <code>enrolProgress</code>: the engine exposes
 no head pose, so the prompts <strong>pace</strong> the capture — the frame budget is split
 evenly across the poses, each advances after its share of good frames, and a
-capture takes at least five seconds. On iOS the 0.11.0 session runs a single
+capture takes at least five seconds. On iOS the 0.11.x session runs a single
 front capture: the list is accepted, the capture reports one <code>front</code> pose, and
 <code>isTargetMatched</code> says whether the session is banking the frame.</p>
 <p>Clearing <code>enrolName</code> cancels the capture&#39;s <em>events</em> on both platforms — not
@@ -950,7 +968,7 @@ differences:</p>
 </tr>
 <tr>
 <td>Guided pose walk during enrolment</td>
-<td><strong>no</strong> — the 0.11.0 session runs a single front capture</td>
+<td><strong>no</strong> — the 0.11.x session runs a single front capture</td>
 <td>the <code>enrolPoses</code> prompts pace the capture (no head-pose signal to gate on)</td>
 </tr>
 </tbody></table>

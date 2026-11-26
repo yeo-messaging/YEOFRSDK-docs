@@ -47,7 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 <div id="wrap"><nav id="toc"><p class="t">On this page</p><div id="toclinks"></div></nav>
 <main id="doc">
 <h1 id="yeofr-for-capacitor">YEOFR for Capacitor</h1>
-<p><em>This guide is for plugin 0.5.0 (iOS engine 0.11.2, Android engine 0.2.29).</em></p>
+<p><em>This guide is for plugin 0.5.1 (iOS engine 0.11.5, Android engine 0.2.29). Older versions: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/capacitor/0.5.0/">0.5.0</a>.</em></p>
 <p>On-device face recognition with liveness for Capacitor apps on iOS and Android,
 from one TypeScript API.</p>
 <p>This guide takes an Ionic Angular app from install to a working face screen:
@@ -86,13 +86,13 @@ so results stay at <code>noFace</code>. That is expected, not a fault.</p>
 <tbody>
 <tr>
 <td>Capacitor plugin</td>
-<td><code>@yeomessagingcom/capacitor-yeofr</code> <strong>0.5.0</strong></td>
+<td><code>@yeomessagingcom/capacitor-yeofr</code> <strong>0.5.1</strong></td>
 <td>npm</td>
 </tr>
 <tr>
 <td>iOS engine</td>
-<td>YEOFR <strong>0.11.2</strong></td>
-<td>Swift Package Manager, from <a href="https://github.com/yeo-messaging/YEOFR-SPM">YEOFR-SPM</a>, resolved for you; native reference: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.2/documentation/yeofr/</a></td>
+<td>YEOFR <strong>0.11.5</strong></td>
+<td>Swift Package Manager, from <a href="https://github.com/yeo-messaging/YEOFR-SPM">YEOFR-SPM</a>, resolved for you; native reference: <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/">https://yeo-messaging.github.io/YEOFRSDK-docs/0.11.5/documentation/yeofr/</a></td>
 </tr>
 <tr>
 <td>Android engine</td>
@@ -102,7 +102,7 @@ so results stay at <code>noFace</code>. That is expected, not a fault.</p>
 </tbody>
 </table>
 <p>The plugin pins both engine versions. <code>getVersion()</code> returns the <strong>engine</strong>
-version (<code>0.11.2</code> on iOS, <code>0.2.29</code> on Android), not the plugin version.</p>
+version (<code>0.11.5</code> on iOS, <code>0.2.29</code> on Android), not the plugin version.</p>
 <p>How it works:</p>
 <ul>
 <li>The native layer owns the camera. It draws the preview in a native view
@@ -142,7 +142,7 @@ Capacitor shell uses the same TypeScript API, whether Angular, React, Vue, Svelt
 plain JavaScript, with or without Ionic. The examples are Angular because the first
 client is; React Native and Flutter apps keep using their own bridges. Cordova apps,
 including Ionic apps still on Cordova, use the Cordova plugin and its own
-<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/cordova/0.5.0/">Cordova guide</a>.</p>
+<a href="https://yeo-messaging.github.io/YEOFRSDK-docs/cordova/0.5.1/">Cordova guide</a>.</p>
 <p><strong>Shells.</strong> This guide is for Capacitor apps. Cordova apps use the Cordova plugin
 over the same native layer, on iOS and Android; see the
 <a href="https://yeo-messaging.github.io/YEOFRSDK-docs/cordova/">Cordova guide</a>. Native iOS or
@@ -233,7 +233,7 @@ users:</p>
 </code></pre>
 </li>
 <li>
-<p>Build once in Xcode. Swift Package Manager fetches YEOFR 0.11.2 from GitHub;
+<p>Build once in Xcode. Swift Package Manager fetches YEOFR 0.11.5 from GitHub;
 no login is needed.</p>
 </li>
 </ol>
@@ -242,7 +242,7 @@ no login is needed.</p>
 binary Swift package and cannot be a pod dependency, so the app adds it directly:</p>
 <ol>
 <li>In Xcode, add the package <code>https://github.com/yeo-messaging/YEOFR-SPM</code> at
-exact version <code>0.11.2</code> to the App target.</li>
+exact version <code>0.11.5</code> to the App target.</li>
 <li>Set the iOS deployment target to <strong>17.0</strong> in both the Xcode project and the
 <code>platform :ios</code> line of the Podfile.</li>
 <li>On Xcode 27, raise the Capacitor pods' deployment target in a <code>post_install</code>
@@ -1300,6 +1300,15 @@ whether the build was shielded.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>0.5.1</td>
+<td>0.11.5</td>
+<td>0.2.29</td>
+<td>7.x and 8.x (<code>&gt;=7.0.0 &lt;9.0.0</code>)</td>
+<td>Hosts as 0.5.0; the plugin's iOS package built for device against iOS engine 0.11.5</td>
+<td></td>
+<td></td>
+</tr>
 <tr>
 <td>0.5.0</td>
 <td>0.11.2</td>
