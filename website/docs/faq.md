@@ -64,7 +64,7 @@ Your app decides the wording. The SDK reports when no face, several faces or a b
 
 ### What is the recognition threshold?
 
-A similarity of 0.35 on the SDK's 0 to 1 scale is the default bar for a match. YEO set it from internal testing, and your app does not need to choose one. Please talk to YEO before you consider changing anything related to it.
+A similarity of 0.45 on iOS and 0.35 on Android, on the SDK's 0 to 1 scale, is the default bar for a match. YEO set it from internal testing, and your app does not need to choose one. Please talk to YEO before you consider changing anything related to it.
 
 ### What distance should the user hold the phone at?
 

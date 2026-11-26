@@ -33,7 +33,7 @@ Your app accepts the user only when recognition and liveness agree.
 
 ## How recognition decides
 
-Each face becomes a sample, and the SDK compares it with every sample stored for each enrolled person. The best similarity counts, and higher means more alike. A match needs a similarity of at least **0.35**, the default set by YEO from internal testing.
+Each face becomes a sample, and the SDK compares it with every sample stored for each enrolled person. The best similarity counts, and higher means more alike. A match needs a similarity of at least **0.45** on iOS and **0.35** on Android, the default set by YEO from internal testing.
 
 Your app uses the SDK's result, so it has no threshold to set. See [Recognise a user](recognise.md).
 
