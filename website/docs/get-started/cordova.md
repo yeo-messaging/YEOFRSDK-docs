@@ -1,6 +1,6 @@
 # Get started with Cordova
 
-Version 0.5.0, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.2. It works with any web framework on Cordova, including Ionic Angular apps. The calls, events and statuses are the same as in the Capacitor plugin.
+Version 0.5.1, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.5. It works with any web framework on Cordova, including Ionic Angular apps. The calls, events and statuses are the same as in the Capacitor plugin.
 
 ## Web frameworks
 

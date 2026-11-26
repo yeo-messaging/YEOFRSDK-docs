@@ -1,6 +1,6 @@
 # Get started with React Native
 
-Version 0.5.2, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.0. The `<YeofrCamera>` view runs the camera and sends your JavaScript one result per analysed frame.
+Version 0.5.3, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.5. The `<YeofrCamera>` view runs the camera and sends your JavaScript one result per analysed frame.
 
 ## 1. Install
 
@@ -18,8 +18,7 @@ Then set these up by hand:
 - **Android camera permission.** The package declares no permissions. Add `android.permission.CAMERA` to your manifest and request it at runtime before you show the camera.
 - **iOS deployment target.** Set `platform :ios` to `'17.0'` in your `Podfile`, and add `NSCameraUsageDescription` to `Info.plist`.
 
-!!! note "Camera view on iOS"
-    The iOS camera view needs React Native's old architecture, so set `RCT_NEW_ARCH_ENABLED=0` if you use it. The other calls work with the New Architecture on, and so does the Android camera view.
+The camera view works with React Native's New Architecture on, on iOS and Android. The old architecture also works on React Native versions that offer it.
 
 The [React Native guide](https://yeo-messaging.github.io/YEOFRSDK-docs/rn/) covers manual setup, Xcode 26 and every option.
 

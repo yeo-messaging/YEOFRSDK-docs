@@ -1,8 +1,8 @@
 # Get started with Flutter
 
-Version 0.5.1, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.0. Your app runs the camera and the capture loop, and the plugin gives you a result for each frame.
+Version 0.5.2, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.5. Your app runs the camera and the capture loop, and the plugin gives you a result for each frame.
 
-The plugin is installed from YEO's private Git repository, not from pub.dev. Ask YEO for access. The [plugin README](https://github.com/YEOMessaging/yeofr-flutter/tree/v0.5.1#readme) has every setup step in full, including the Android repository block and the iOS Podfile hook.
+The plugin is installed from YEO's private Git repository, not from pub.dev. Ask YEO for access. The [plugin README](https://github.com/YEOMessaging/yeofr-flutter/tree/v0.5.2#readme) has every setup step in full, including the Android repository block and the iOS Podfile hook.
 
 ## 1. Install
 
@@ -11,7 +11,7 @@ dependencies:
   yeofr_flutter:
     git:
       url: https://github.com/YEOMessaging/yeofr-flutter
-      ref: v0.5.1
+      ref: v0.5.2
 ```
 
 **Android:**

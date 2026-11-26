@@ -1,6 +1,6 @@
 # Get started with Capacitor
 
-Version 0.5.0, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.2. It works with any web framework in a Capacitor 7 or 8 shell, with or without Ionic. The native layer owns the camera and draws the preview behind your page. Your page gets small JSON events, and camera frames never reach JavaScript.
+Version 0.5.1, which uses the Android SDK 0.2.29 and the iOS SDK 0.11.5. It works with any web framework in a Capacitor 7 or 8 shell, with or without Ionic. The native layer owns the camera and draws the preview behind your page. Your page gets small JSON events, and camera frames never reach JavaScript.
 
 ## Web frameworks
 
@@ -20,7 +20,7 @@ npx cap sync
 - Set the deployment target of the App target to 17.0, then run `npx cap sync` again.
 - Add `NSCameraUsageDescription` to `Info.plist`.
 - You need Xcode 26 or later.
-- On Capacitor 8, use Swift Package Manager. On Capacitor 7, use CocoaPods and add the YEOFR Swift package to the App target at exact version `0.11.2`.
+- On Capacitor 8, use Swift Package Manager. On Capacitor 7, use CocoaPods and add the YEOFR Swift package to the App target at exact version `0.11.5`.
 
 **Android:**
 

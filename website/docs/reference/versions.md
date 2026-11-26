@@ -6,10 +6,10 @@ These docs always describe the current versions below. For earlier versions, see
 |---|---|---|---|---|
 | Android SDK | **0.2.29** | | | `com.yeomessaging:yeofr-android`, from YEO's private Maven repository |
 | iOS SDK | **0.11.5** | | | Swift package, from [YEOFR-SPM](https://github.com/yeo-messaging/YEOFR-SPM) |
-| React Native | **0.5.2** | 0.2.29 | 0.11.0 | `@yeomessagingcom/react-native-yeofr` on npm |
-| Flutter | **0.5.1** | 0.2.29 | 0.11.0 | `yeofr_flutter`, from YEO's Git repository at tag `v0.5.1` |
-| Capacitor | **0.5.0** | 0.2.29 | 0.11.2 | `@yeomessagingcom/capacitor-yeofr` on npm |
-| Cordova | **0.5.0** | 0.2.29 | 0.11.2 | `@yeomessagingcom/cordova-plugin-yeofr` on npm |
+| React Native | **0.5.3** | 0.2.29 | 0.11.5 | `@yeomessagingcom/react-native-yeofr` on npm |
+| Flutter | **0.5.2** | 0.2.29 | 0.11.5 | `yeofr_flutter`, from YEO's Git repository at tag `v0.5.2` |
+| Capacitor | **0.5.1** | 0.2.29 | 0.11.5 | `@yeomessagingcom/capacitor-yeofr` on npm |
+| Cordova | **0.5.1** | 0.2.29 | 0.11.5 | `@yeomessagingcom/cordova-plugin-yeofr` on npm |
 
 Plugins pin the SDK versions they were built with, so use the versions in this table. Flutter requires the exact Android version.
 
